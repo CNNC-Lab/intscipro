@@ -10,14 +10,22 @@ This day covers the foundations of machine learning for scientific data analysis
 5. **Unsupervised Learning** - Clustering (K-Means, hierarchical, DBSCAN) and dimensionality reduction (PCA, t-SNE)
 6. **Best Practices** - Pipelines, data leakage prevention, and ensemble methods
 
+## Before the session
+This day needs the full environment from Day 4 (scikit-learn, pandas, matplotlib, seaborn). If you have not extended it yet, run from the main course folder:
+```bash
+conda activate scientific-programming
+conda env update -n scientific-programming -f environment.yml
+```
+Notebook 2 downloads the California housing data on first use, so it needs an internet connection.
+
 ## Lecture Materials
 - **Slides**: Available from [this link](https://slides.com/renatocfduarte/scientific-programming-8-machinelearningi/scroll?token=L4m8m3L4&chrome=hidden)
-- **PDF**: Download from [this link](https://drive.google.com/file/d/1SiAsWHeRpGcf8COIota-IT8AHBYiKQmK/view?usp=drive_link)
+- **PDF**: Download from [this link](pdf/day08_slides.pdf)
 - **Notebooks**: Interactive demonstrations in the [`notebooks/`](notebooks/) directory
-- **Detailed Handout**: [day08_handout.md](day08_handout.md), also available as [PDF](https://drive.google.com/file/d/1_wxNekJko_ZZavU2elsuRVxy1eJ1GmI1/view?usp=sharing). Comprehensive reference material covering all concepts.
+- **Detailed Handout**: [day08_handout.md](day08_handout.md), also available as [PDF](pdf/day08_handout.pdf). Comprehensive reference material covering all concepts.
 
 ## Practical Exercises
-- **Exercise Set**: [day08_exercises.md](day08_exercises.md) (or [day08_exercises.pdf](https://drive.google.com/file/d/1Ma7dNw6GixSQIp2rcqwHV9zGXyP1U4Kk/view?usp=sharing)) - Hands-on exercises covering:
+- **Exercise Set**: [day08_exercises.md](day08_exercises.md) (or [day08_exercises.pdf](pdf/day08_exercises.pdf)) - Hands-on exercises covering:
   - Breast cancer classification with multiple classifiers
   - Multi-class Iris classification with cross-validation
   - Handling imbalanced datasets
@@ -30,6 +38,9 @@ This day covers the foundations of machine learning for scientific data analysis
   - Building complete ML pipelines
   - Hyperparameter tuning with Grid Search and Random Search
   - Detecting and fixing data leakage
+
+## Solutions
+Complete solutions for every exercise (3.1 to 7.3) and challenge (8.1 to 8.4) are in the [`solutions/`](solutions/) directory, one script per exercise. Each runs on its own: `python solutions/exercise_3_1_breast_cancer_classification.py`.
 
 ## Learning Objectives
 
