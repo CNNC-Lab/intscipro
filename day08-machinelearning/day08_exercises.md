@@ -21,9 +21,8 @@ _PhD Course in Integrative Neurosciences - Introduction to Scientific Programmin
 ## Getting Started
 
 ### Prerequisites
-- Complete Week 8 lectures and notebooks
-- Python 3.10+ installed
-- Required packages: `numpy`, `pandas`, `scikit-learn`, `matplotlib`, `seaborn`
+- Complete the Day 8 lecture and notebooks
+- The course environment from Day 4 (Python 3.11 with `numpy`, `pandas`, `scikit-learn`, `matplotlib`, `seaborn`); see the [Day 4 README](../day04-numerics/README.md) if you have not extended it yet
 
 ### Setup
 ```python
@@ -34,7 +33,8 @@ import seaborn as sns
 from sklearn.datasets import load_iris, load_breast_cancer, load_diabetes
 from sklearn.model_selection import train_test_split, cross_val_score
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import accuracy_score, f1_score, r2_score
+from sklearn.metrics import accuracy_score, f1_score, r2_score, confusion_matrix
+from sklearn.pipeline import Pipeline
 
 # Set random seed
 np.random.seed(42)
@@ -975,7 +975,7 @@ If you're stuck on an exercise:
 
 ### Next Steps After Exercises
 
-Once comfortable with Week 8 exercises:
+Once comfortable with the Day 8 exercises:
 
 1. **Apply to Your Data**: Try these techniques on your research data
 2. **Kaggle Competitions**: Practice on real competitions
@@ -994,8 +994,7 @@ Once comfortable with Week 8 exercises:
 - Breast Cancer: Built into scikit-learn
 
 **Regression**:
-- Boston Housing: `from sklearn.datasets import load_boston`
-- California Housing: `from sklearn.datasets import fetch_california_housing`
+- California Housing: `from sklearn.datasets import fetch_california_housing` (downloads the data on first use)
 - Diabetes: Built into scikit-learn
 
 **Clustering**:

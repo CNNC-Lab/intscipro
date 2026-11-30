@@ -950,7 +950,7 @@ n_noise = list(labels).count(-1)
 
 **Adjusted Rand Index (ARI)**:
 - Similarity between predicted and true clusters
-- Range: 0 to 1 (higher is better)
+- Range: about -0.5 to 1 (1 = perfect agreement, around 0 = random labeling, higher is better)
 - Adjusted for chance
 
 **Normalized Mutual Information (NMI)**:
@@ -1483,7 +1483,7 @@ f1 = f1_score(y_test, y_pred)  # Better than accuracy for imbalanced
 
 **Built-in Scikit-learn**:
 - `load_iris()`, `load_breast_cancer()`, `load_digits()`: Classification
-- `load_diabetes()`, `load_boston()`: Regression
+- `load_diabetes()`: Regression (`load_boston()` was removed from scikit-learn; `fetch_california_housing()` downloads a larger regression dataset on first use)
 
 **OpenML**: https://www.openml.org
 - Thousands of datasets
