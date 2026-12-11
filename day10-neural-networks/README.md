@@ -13,7 +13,7 @@ This day covers the foundations and applications of deep learning for biomedical
 8. **Framework Comparisons** - PyTorch vs TensorFlow vs JAX, when to use each
 
 ## Lecture Materials
-- **Slides**: Available from [this link](https://slides.com/renatocfduarte/scientific-programming-10-neural-networks-and-deep-learning/scroll?token=5L6W9MWn&chrome=hidden)
+- **Slides**: Available from [this link](https://slides.com/renatocfduarte/scientific-programming-10-neural-networks-and-deep-learning/scroll?token=5L6W9MWn&chrome=hidden) (offline copy archived in this folder: [day10_slides.pdf](day10_slides.pdf))
 - **PDF**: Download from [this link](https://drive.google.com/file/d/1hYNG6j4uS6yVJXOew2-fULCB-_W22TD9/view?usp=sharing)
 - **Notebooks**: Interactive demonstrations in the [`notebooks/`](notebooks/) directory
 - **Detailed Handout**: [day10_handout.md](day10_handout.md), also available as [PDF](https://drive.google.com/file/d/1a6Ihrxs08OaswQx_QEVMTvB9YEBUpxXj/view?usp=sharing). Comprehensive reference material covering all concepts.

@@ -187,19 +187,19 @@ Loss functions measure prediction error and guide learning.
 **Gradient Descent Variants:**
 
 1. **Stochastic Gradient Descent (SGD):**
-   ```python
+   ```text
    w = w - learning_rate * gradient
    ```
    - Updates weights after each example
    - Noisy but can escape local minima
    - Often enhanced with momentum:
-     ```python
+     ```text
      velocity = beta * velocity + gradient
      w = w - learning_rate * velocity
      ```
 
 2. **Adam (Adaptive Moment Estimation):**
-   ```python
+   ```text
    m = beta1 * m + (1-beta1) * gradient  # First moment
    v = beta2 * v + (1-beta2) * gradient²  # Second moment
    m_hat = m / (1 - beta1^t)  # Bias correction
@@ -344,6 +344,13 @@ model = FeedforwardNN(input_dim, hidden_dims, output_dim)
 criterion = nn.CrossEntropyLoss()
 optimizer = optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
 
+# Toy data (replace with your gene-expression dataset)
+from torch.utils.data import DataLoader, TensorDataset
+X = torch.randn(500, input_dim)
+y = torch.randint(0, output_dim, (500,))
+dataloader = DataLoader(TensorDataset(X, y), batch_size=32, shuffle=True)
+num_epochs = 20
+
 # Training loop
 model.train()
 for epoch in range(num_epochs):
@@ -384,6 +391,7 @@ for epoch in range(num_epochs):
    - Stop training when validation loss stops improving
    - Prevents overfitting to training set
    ```python
+   # Inside the training loop, after computing val_loss:
    if val_loss < best_val_loss:
        best_val_loss = val_loss
        patience_counter = 0
@@ -788,7 +796,7 @@ train_transforms = transforms.Compose([
    import torchvision.models as models
    
    # Load ResNet-50 pre-trained on ImageNet
-   model = models.resnet50(pretrained=True)
+   model = models.resnet50(weights=models.ResNet50_Weights.DEFAULT)
    ```
 
 2. **Freeze Early Layers:**
@@ -904,7 +912,7 @@ If each gradient term > 1, product → ∞ (exploding)
 
 **Mathematical Formulation:**
 
-```python
+```text
 # At time step t:
 
 # Forget gate: decides what to forget from C_(t-1)
@@ -953,7 +961,7 @@ where:
 
 **Mathematical Formulation:**
 
-```python
+```text
 # Update gate: how much of past to keep
 z_t = σ(W_z [h_(t-1), x_t])
 
@@ -1003,7 +1011,7 @@ y_t = [h_t→; h_t←]
 
 **Mathematical Formulation:**
 
-```python
+```text
 # Forward pass
 h_t→ = LSTM_forward(x_t, h_(t-1)→)
 
@@ -1421,7 +1429,7 @@ Output
 1. **Positional Encoding:**
    - Transformers have no inherent notion of position
    - Add position information via sinusoidal functions or learned embeddings
-   ```python
+   ```text
    PE(pos, 2i) = sin(pos / 10000^(2i/d_model))
    PE(pos, 2i+1) = cos(pos / 10000^(2i/d_model))
    ```
@@ -1429,14 +1437,14 @@ Output
 2. **Layer Normalization:**
    - Stabilizes training
    - Applied after each sub-layer
-   ```python
+   ```text
    LayerNorm(x + Sublayer(x))
    ```
 
 3. **Feed-Forward Network:**
    - Applied position-wise (same network for each position)
    - Usually: Linear → ReLU → Linear
-   ```python
+   ```text
    FFN(x) = max(0, xW_1 + b_1)W_2 + b_2
    ```
 
@@ -1679,7 +1687,7 @@ class ProteinTransformer(nn.Module):
 
 **Message Passing Framework:**
 
-```python
+```text
 # For each layer:
 for node v in graph:
     # 1. Aggregate messages from neighbors
@@ -1888,12 +1896,12 @@ In practice, G maximizes: log D(G(z))  (better gradients)
        transforms.ColorJitter(brightness=0.2, contrast=0.2),
        transforms.RandomResizedCrop(224)
    ])
+   ```
    
-   # For biological sequences
+   For biological sequences:
    - Random mutations (simulate natural variation)
    - Subsequence extraction
    - Reverse complement (DNA)
-   ```
 
 3. **Synthetic Data Generation:**
    - Use GANs or VAEs to generate additional training data
@@ -2103,14 +2111,14 @@ torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=5.0)
 
 ```python
 # Faster training, lower memory usage
-from torch.cuda.amp import autocast, GradScaler
+from torch.amp import autocast, GradScaler
 
-scaler = GradScaler()
+scaler = GradScaler('cuda')
 
-for batch in dataloader:
+for inputs, labels in dataloader:
     optimizer.zero_grad()
     
-    with autocast():
+    with autocast('cuda'):
         outputs = model(inputs)
         loss = criterion(outputs, labels)
     
@@ -2125,7 +2133,7 @@ for batch in dataloader:
 # Simulate larger batch size when GPU memory is limited
 accumulation_steps = 4
 
-for i, batch in enumerate(dataloader):
+for i, (inputs, labels) in enumerate(dataloader):
     outputs = model(inputs)
     loss = criterion(outputs, labels) / accumulation_steps
     loss.backward()
@@ -2166,7 +2174,7 @@ for i, batch in enumerate(dataloader):
 3. **Mixed Precision (FP16):**
    ```python
    # Halves memory usage
-   with autocast():
+   with autocast('cuda'):
        outputs = model(inputs)
    ```
 
@@ -2174,7 +2182,7 @@ for i, batch in enumerate(dataloader):
    ```python
    # Trade computation for memory
    from torch.utils.checkpoint import checkpoint
-   output = checkpoint(module, input)
+   output = checkpoint(module, inputs, use_reentrant=False)
    ```
 
 5. **Use Smaller Model:**
@@ -2195,11 +2203,13 @@ for i, batch in enumerate(dataloader):
 
 1. **Attention Visualization (Transformers):**
    ```python
-   # Extract attention weights
-   _, attention_weights = model(input, return_attention=True)
+   # Extract attention weights (ESM-2 API: need_head_weights=True)
+   with torch.no_grad():
+       results = model(batch_tokens, repr_layers=[33], need_head_weights=True)
+   attention_weights = results["attentions"]  # (batch, layers, heads, queries, keys)
    
-   # Visualize
-   plt.imshow(attention_weights[0].detach().cpu(), cmap='viridis')
+   # Visualize one head of the last layer
+   plt.imshow(attention_weights[0, -1, 0].cpu(), cmap='viridis')
    plt.xlabel('Key Position')
    plt.ylabel('Query Position')
    plt.colorbar()
