@@ -287,7 +287,7 @@ _, psd3 = signal.welch(ch3, fs, nperseg=1024)
 - Use GridSpec for complex layout
 - Use `ax.sharex(ax_other)` to synchronize axes
 - Use `viridis` or `plasma` for spectrogram
-- Log scale for frequency axis: `ax.set_yscale('log')`
+- Log scale for the PSD panel: frequency is the x-axis, so `ax.set_xscale('log')` (use `ax.set_yscale('log')` for the power axis)
 
 ---
 
@@ -324,14 +324,14 @@ def reset_style():
     """Reset to matplotlib defaults."""
     plt.rcdefaults()
 
-# Color palette (colorblind-safe)
+# Color palette (colorblind-safe, names match seaborn's 'colorblind' palette)
 COLORS = {
     'blue': '#0173B2',
     'orange': '#DE8F05',
     'green': '#029E73',
-    'red': '#CC78BC',
-    'purple': '#CA9161',
-    'brown': '#ECE133',
+    'pink': '#CC78BC',
+    'brown': '#CA9161',
+    'yellow': '#ECE133',
 }
 ```
 
