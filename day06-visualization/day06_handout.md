@@ -145,6 +145,9 @@ plt.style.use(['science', 'ieee'])    # IEEE style
 plt.style.use(['science', 'scatter']) # For scatter plots
 ```
 
+**Note:** the `science` style uses LaTeX for all text (`text.usetex=True`) and needs a LaTeX installation.
+If you don't have one, add the `no-latex` style: `plt.style.use(['science', 'nature', 'no-latex'])`.
+
 #### Manual rcParams Configuration
 
 ```python
@@ -232,7 +235,7 @@ sns.kdeplot(data=df, x='variable', hue='group', fill=True)
 # Box plot
 sns.boxplot(data=df, x='condition', y='value', hue='group')
 
-# Violin plot
+# Violin plot (split=True needs exactly two hue levels)
 sns.violinplot(data=df, x='condition', y='value', split=True, hue='group')
 ```
 
@@ -271,7 +274,7 @@ sns.lineplot(data=df, x='trial', y='accuracy', hue='subject')
 
 ```python
 # Correlation heatmap
-correlation = df.corr()
+correlation = df.corr(numeric_only=True)  # numeric_only=True: skip non-numeric columns
 sns.heatmap(correlation, annot=True, fmt='.2f', 
             cmap='RdBu_r', center=0, vmin=-1, vmax=1)
 
@@ -410,7 +413,7 @@ fig.show()
 
 ```python
 # Export as interactive HTML
-fig.write_html('outputs/interactive_plot.html')
+fig.write_html('interactive_plot.html')
 
 # Export as static image (requires kaleido)
 fig.write_image('static_plot.png', width=1200, height=600)
@@ -550,6 +553,7 @@ Always check your figures with a colorblind simulator before publication!
 
 ```python
 # Vector formats (recommended)
+# fig here is a matplotlib Figure (from fig, ax = plt.subplots())
 fig.savefig('figure.pdf', dpi=300, bbox_inches='tight')
 fig.savefig('figure.svg', format='svg', bbox_inches='tight')
 
@@ -612,6 +616,8 @@ fig.savefig('figure.tiff', dpi=600, bbox_inches='tight',
 **Solution**: Use perceptually uniform colormaps (viridis, plasma, cividis)
 
 ```python
+data = np.random.rand(20, 20)  # imshow needs a 2D array
+
 # Bad
 plt.imshow(data, cmap='jet')
 
@@ -656,7 +662,7 @@ Need a figure?
 fig, axes = plt.subplots(2, 2, figsize=(10, 8))
 
 for i, ax in enumerate(axes.flat):
-    ax.plot(x, y[i])
+    ax.plot(x, y[i])  # y[i]: one curve per panel
     ax.set_xlabel('X')
     ax.set_ylabel('Y')
     # Add panel label
@@ -751,6 +757,6 @@ Before submitting a figure, verify:
 
 ---
 *This handout is part of the "Introduction to Scientific Programming" course at CNC-UC, University of Coimbra. For questions or clarifications, please contact the course instructor.*
-**Document Version**: 1.0  
+**Document Version**: 1.1  
 **License**: CC BY 4.0
 
